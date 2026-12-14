@@ -100,7 +100,9 @@ permalink: /cv/
       margin-bottom: 0.2rem;
     }
 
-    .cv-link {
+  }
+
+  .cv-link {
     color: inherit;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -117,6 +119,12 @@ permalink: /cv/
     color: #bbb;
   }
 
+  .cv-bullets {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+    padding-left: 1.1rem;
   }
 </style>
 
@@ -127,7 +135,7 @@ permalink: /cv/
       <div class="cv-dates">{{ job.dates }}</div>
       <div class="cv-content">
         <h3 class="cv-title">
-      {% if project.url %}
+      {% if job.url %}
         <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
           {{ job.title }}<span class="cv-link-arrow">↗</span>
         </a>
@@ -139,6 +147,24 @@ permalink: /cv/
         {% if job.description %}
           <p class="cv-desc">{{ job.description }}</p>
         {% endif %}
+        {% if job.bullets %}
+          <ul class="cv-bullets">
+            {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="cv-section">
+  <h2 class="cv-header">conferences &amp; schools</h2>
+  {% for event in site.data.cv.conferences %}
+    <div class="cv-item">
+      <div class="cv-dates">{{ event.dates }}</div>
+      <div class="cv-content">
+        <h3 class="cv-title">{{ event.title }}</h3>
+        <p class="cv-institution">{{ event.institution }}</p>
       </div>
     </div>
   {% endfor %}
@@ -177,7 +203,7 @@ permalink: /cv/
       <div class="cv-content">
        <h3 class="cv-title">
       {% if degree.url %}
-        <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
+        <a href="{{ degree.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
           {{ degree.title }}<span class="cv-link-arrow">↗</span>
         </a>
       {% else %}
