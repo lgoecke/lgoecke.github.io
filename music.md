@@ -1,4 +1,5 @@
 ---
+tab_title: "music · luca göcke"
 layout: single
 title: "luca göcke"
 description: "Music by Luca Göcke: albums and singles to listen to and download."

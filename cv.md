@@ -1,4 +1,5 @@
 ---
+tab_title: "cv · luca göcke"
 layout: single
 title: "luca göcke"
 description: "CV of Luca Göcke: scientific projects, conferences, artistic projects, education and capabilities."
@@ -120,6 +121,20 @@ permalink: /cv/
     color: #bbb;
   }
 
+  /* PDF download link, sitting on the right of the first section header */
+  .cv-pdf {
+    float: right;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: #999 !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .cv-pdf:hover {
+    color: #111 !important;
+  }
+
   .cv-bullets {
     font-size: 0.85rem;
     line-height: 1.6;
@@ -130,7 +145,7 @@ permalink: /cv/
 </style>
 
 <div class="cv-section">
-  <h2 class="cv-header">scientific projects</h2>
+  <h2 class="cv-header">scientific projects<a href="/assets/luca-goecke-cv.pdf" download="luca-goecke-cv.pdf" class="cv-pdf">pdf ↓</a></h2>
   {% for job in site.data.cv.scientific %}
     <div class="cv-item">
       <div class="cv-dates">{{ job.dates }}</div>
