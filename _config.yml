@@ -1,7 +1,10 @@
 title: "Luca Göcke"
-description: "Luca Göcke: music, cv and writing."
+description: "Luca Göcke (Luca Goecke): physicist and musician. Music, CV and writing."
 url: "https://lgoecke.github.io"
 locale: "en-US"
+# Google Search Console: paste the code from the "HTML tag" verification method here and remove the #
+# google_site_verification: "PASTE-CODE-HERE"
+
 remote_theme: "mmistakes/minimal-mistakes"
 
 plugins:

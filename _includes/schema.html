@@ -1,0 +1,34 @@
+{%- comment -%}
+  Site override of the theme's schema.html (only used on the home page).
+  Tells search engines who this site is about, including spelling variants of the name.
+  Add profile links (Bandcamp, Instagram, GitHub, ...) to "sameAs" to strengthen it.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ '/' | absolute_url }}#person",
+      "name": "Luca Göcke",
+      "alternateName": ["Luca Goecke", "Luca Gocke"],
+      "url": "{{ '/' | absolute_url }}",
+      "email": "mailto:luca.goecke@hotmail.de",
+      "description": "Physicist and musician.",
+      "knowsAbout": ["Quantum physics", "Ultracold atoms", "Quantum computing", "Music"],
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Technical University of Munich" },
+        { "@type": "CollegeOrUniversity", "name": "Ludwig-Maximilians-Universität München" }
+      ],
+      "sameAs": []
+    },
+    {
+      "@type": "WebSite",
+      "name": "Luca Göcke",
+      "alternateName": "Luca Goecke",
+      "url": "{{ '/' | absolute_url }}",
+      "author": { "@id": "{{ '/' | absolute_url }}#person" }
+    }
+  ]
+}
+</script>

@@ -2,7 +2,7 @@
 tab_title: "cv · luca göcke"
 layout: single
 title: "luca göcke"
-description: "CV of Luca Göcke: scientific projects, conferences, artistic projects, education and capabilities."
+description: "CV of Luca Göcke (Luca Goecke), physicist and musician: scientific projects, conferences, artistic projects, education and capabilities."
 permalink: /cv/
 ---
 
