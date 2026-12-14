@@ -101,6 +101,19 @@ permalink: /music/
     color: #888;
   }
 
+  /* Title row: track name with its length beside it */
+  .song-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .song-length {
+    font-size: 0.8rem;
+    color: #bbb;
+    font-family: monospace;
+  }
+
   .song-details {
     display: none;
     align-items: center;
@@ -185,6 +198,44 @@ permalink: /music/
   .download-btn:hover {
     color: #111;
   }
+
+  /* --- Full-size cover view --- */
+  .album-cover.active,
+  .cover-art {
+    cursor: zoom-in;
+  }
+
+  .cover-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 245, 245, 0.96);
+    cursor: zoom-out;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .cover-viewer.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .cover-viewer img {
+    max-width: min(90vw, 900px);
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transform: scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .cover-viewer.open img {
+    transform: scale(1);
+  }
 </style>
 
 {% for group in site.data.albums %}
@@ -229,7 +280,10 @@ permalink: /music/
         {% endif %}
 
         <li class="song-item">
-          <span class="song-title" role="button" tabindex="0">{{ track_title }}</span>
+          <div class="song-row">
+            <span class="song-title" role="button" tabindex="0">{{ track_title }}</span>
+            <span class="song-length"></span>
+          </div>
           <div class="song-details">
             {% assign cover_path = "/assets/audio/" | append: filename | append: ".jpg" %}
             {% assign cover_file = site.static_files | where: "path", cover_path | first %}
@@ -250,7 +304,7 @@ permalink: /music/
             </div>
 
           </div>
-          <audio preload="none">
+          <audio preload="metadata">
             <source src="/assets/audio/{{ filename }}.mp3" type="audio/mpeg">
           </audio>
         </li>
@@ -258,6 +312,8 @@ permalink: /music/
     </ul>
   </div>
 {% endfor %}
+
+<div class="cover-viewer" aria-hidden="true"><img src="" alt=""></div>
 
 <script>
   const formatTime = (seconds) => {
@@ -277,6 +333,14 @@ permalink: /music/
     const toggleBtn = item.querySelector('.play-toggle');
     const progressBar = item.querySelector('.progress-bar');
     const timeDisplay = item.querySelector('.time-display');
+    const lengthDisplay = item.querySelector('.song-length');
+
+    // Show the track length next to the title once the browser knows it
+    const showLength = () => {
+      if (isFinite(audio.duration)) lengthDisplay.textContent = formatTime(audio.duration);
+    };
+    audio.addEventListener('loadedmetadata', showLength);
+    showLength();
 
     title.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -363,5 +427,28 @@ permalink: /music/
       progressBar.value = 0;
       timeDisplay.textContent = "0:00";
     });
+  });
+
+  // --- Full-size cover view: click a cover to open it, click or Esc to close ---
+  const viewer = document.querySelector('.cover-viewer');
+  const viewerImg = viewer.querySelector('img');
+
+  const closeViewer = () => {
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+  };
+
+  document.querySelectorAll('.album-cover, .cover-art').forEach(img => {
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      viewerImg.src = img.src;
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  viewer.addEventListener('click', closeViewer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeViewer();
   });
 </script>
