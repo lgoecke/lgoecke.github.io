@@ -49,6 +49,19 @@ layout: splash
     border: 1px solid #eaeaea; /* Crisp, subtle border */
     border-radius: 0;
   }
+
+  .home-email {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: #999 !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .home-email:hover {
+    color: #111 !important;
+  }
 </style>
 
 <div class="home-wrapper">
@@ -59,4 +72,6 @@ layout: splash
     <a href="/cv/" class="square-link">cv</a>
     <a href="/writing/" class="square-link">writing</a>
   </div>
+
+  <a href="mailto:luca.goecke@hotmail.de" class="home-email">luca.goecke@hotmail.de</a>
 </div>

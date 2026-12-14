@@ -24,6 +24,13 @@ permalink: /music/
     margin: 0;
     padding-bottom: 4px;
     white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  /* Clicking an album title plays the whole album */
+  .album-title:hover {
+    color: #111;
   }
 
   .album-cover {
@@ -250,7 +257,7 @@ permalink: /music/
       {% endif %}
 
       <div class="album-header">
-        <h2 class="album-title">{{ group.title }}</h2>
+        <h2 class="album-title" role="button" tabindex="0" title="play album">{{ group.title }}</h2>
         {% assign album_cover_path = "/assets/audio/" | append: album_filename | append: ".jpg" %}
         {% assign album_cover_file = site.static_files | where: "path", album_cover_path | first %}
         {% if album_cover_file %}
@@ -326,6 +333,8 @@ permalink: /music/
 
   const items = document.querySelectorAll('.song-item');
   let activeItem = null;
+  // True while an album is playing through from its title; a track that ends then starts the next one
+  let albumMode = false;
 
   items.forEach(item => {
     const title = item.querySelector('.song-title');
@@ -350,7 +359,7 @@ permalink: /music/
       }
     });
 
-    title.addEventListener('click', () => {
+    const selectTrack = () => {
       const albumSection = item.closest('.album-section');
       const albumCover = albumSection ? albumSection.querySelector('.album-cover') : null;
 
@@ -400,6 +409,12 @@ permalink: /music/
           artwork: coverImg ? [{ src: coverImg.src }] : []
         });
       }
+    };
+    item.selectTrack = selectTrack;
+
+    title.addEventListener('click', () => {
+      albumMode = false;
+      selectTrack();
     });
 
     toggleBtn.addEventListener('click', () => {
@@ -427,6 +442,37 @@ permalink: /music/
       toggleBtn.textContent = 'play';
       progressBar.value = 0;
       timeDisplay.textContent = "0:00";
+
+      // Playing a whole album: move on to the next track
+      if (albumMode && activeItem === item) {
+        const next = item.nextElementSibling;
+        if (next && next.selectTrack) {
+          next.selectTrack();
+        } else {
+          albumMode = false;
+        }
+      }
+    });
+  });
+
+  // --- Album titles: click to play the album from the first track ---
+  document.querySelectorAll('.album-section').forEach(section => {
+    const albumTitle = section.querySelector('.album-title');
+    const firstItem = section.querySelector('.song-item');
+    if (!albumTitle || !firstItem) return;
+
+    const playAlbum = () => {
+      albumMode = true;
+      const alreadyPlaying = activeItem === firstItem && !firstItem.querySelector('audio').paused;
+      if (!alreadyPlaying) firstItem.selectTrack();
+    };
+
+    albumTitle.addEventListener('click', playAlbum);
+    albumTitle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        playAlbum();
+      }
     });
   });
 
