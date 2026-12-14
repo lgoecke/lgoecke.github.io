@@ -1,27 +1,11 @@
 ---
 layout: single
 title: "luca göcke"
+description: "Music by Luca Göcke: albums and singles to listen to and download."
 permalink: /music/
 ---
 
 <style>
-  /* --- View Transitions --- */
-  @view-transition {
-    navigation: auto;
-  }
-
-  .home-name, .page__title {
-    view-transition-name: wander-title;
-    width: fit-content !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  ::view-transition-group(wander-title) {
-    animation-duration: 0.8s;
-    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
   /* --- Album Header --- */
   .album-header {
     display: flex;
@@ -55,9 +39,10 @@ permalink: /music/
                 opacity 0.4s ease 0.1s;
   }
 
+  /* Cover grows with the screen: 140px on phones, up to 260px on wide screens */
   .album-cover.active {
-    width: 140px;
-    height: 140px;
+    width: clamp(140px, 20vw, 260px);
+    height: clamp(140px, 20vw, 260px);
     margin-left: 2rem;
     opacity: 1;
     pointer-events: auto;
@@ -214,7 +199,11 @@ permalink: /music/
 
       <div class="album-header">
         <h2 class="album-title">{{ group.title }}</h2>
-        <img src="/assets/audio/{{ album_filename }}.jpg" class="album-cover" onerror="this.setAttribute('data-error', 'true'); this.style.display='none';">
+        {% assign album_cover_path = "/assets/audio/" | append: album_filename | append: ".jpg" %}
+        {% assign album_cover_file = site.static_files | where: "path", album_cover_path | first %}
+        {% if album_cover_file %}
+          <img src="{{ album_cover_path }}" alt="" class="album-cover" onerror="this.setAttribute('data-error', 'true'); this.style.display='none';">
+        {% endif %}
       </div>
 
       <!-- Album Comment -->
@@ -240,16 +229,20 @@ permalink: /music/
         {% endif %}
 
         <li class="song-item">
-          <span class="song-title">{{ track_title }}</span>
+          <span class="song-title" role="button" tabindex="0">{{ track_title }}</span>
           <div class="song-details">
-            <img src="/assets/audio/{{ filename }}.jpg" class="cover-art" onerror="this.style.display='none'">
+            {% assign cover_path = "/assets/audio/" | append: filename | append: ".jpg" %}
+            {% assign cover_file = site.static_files | where: "path", cover_path | first %}
+            {% if cover_file %}
+              <img src="{{ cover_path }}" alt="" class="cover-art" onerror="this.style.display='none'">
+            {% endif %}
 
             <div class="song-ui-wrapper">
               <div class="custom-player">
                 <button class="play-toggle">play</button>
-                <input type="range" class="progress-bar" value="0" max="100">
+                <input type="range" class="progress-bar" value="0" max="100" aria-label="seek">
                 <span class="time-display">0:00</span>
-                <a href="/assets/audio/{{ filename }}.mp3" download class="download-btn">↓</a>
+                <a href="/assets/audio/{{ filename }}.mp3" download class="download-btn" aria-label="download {{ track_title }}">↓</a>
               </div>
               {% if track_comment %}
                 <p class="song-comment">{{ track_comment }}</p>
@@ -285,6 +278,13 @@ permalink: /music/
     const progressBar = item.querySelector('.progress-bar');
     const timeDisplay = item.querySelector('.time-display');
 
+    title.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        title.click();
+      }
+    });
+
     title.addEventListener('click', () => {
       const albumSection = item.closest('.album-section');
       const albumCover = albumSection ? albumSection.querySelector('.album-cover') : null;
@@ -297,6 +297,8 @@ permalink: /music/
         oldDetails.style.display = 'none';
         oldDetails.classList.remove('active');
         activeItem.querySelector('.play-toggle').textContent = 'play';
+        activeItem.querySelector('.progress-bar').value = 0;
+        activeItem.querySelector('.time-display').textContent = '0:00';
 
         const oldAlbumSection = activeItem.closest('.album-section');
         const oldAlbumCover = oldAlbumSection ? oldAlbumSection.querySelector('.album-cover') : null;
@@ -314,18 +316,30 @@ permalink: /music/
       }
 
       if (audio.paused) {
-        audio.play();
+        audio.play().catch(() => {});
         toggleBtn.textContent = 'pause';
       } else {
         audio.pause();
         toggleBtn.textContent = 'play';
       }
       activeItem = item;
+
+      // Show the track on the lock screen / media controls where supported
+      if ('mediaSession' in navigator) {
+        const albumTitle = albumSection ? albumSection.querySelector('.album-title') : null;
+        const coverImg = item.querySelector('.cover-art') || albumCover;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: title.textContent.trim(),
+          artist: 'luca göcke',
+          album: albumTitle ? albumTitle.textContent.trim() : '',
+          artwork: coverImg ? [{ src: coverImg.src }] : []
+        });
+      }
     });
 
     toggleBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play();
+        audio.play().catch(() => {});
         toggleBtn.textContent = 'pause';
       } else {
         audio.pause();

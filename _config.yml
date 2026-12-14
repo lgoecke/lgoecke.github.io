@@ -1,8 +1,15 @@
 title: "Luca Göcke"
+description: "Luca Göcke: music, cv and writing."
+url: "https://lgoecke.github.io"
+locale: "en-US"
 remote_theme: "mmistakes/minimal-mistakes"
+
 plugins:
   - jekyll-include-cache
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-gist
+
+# Repo helpers that should not be published as part of the site
+exclude:
+  - README.md
+  - push.sh

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "luca göcke"
+description: "CV of Luca Göcke: scientific projects, conferences, artistic projects, education and capabilities."
 permalink: /cv/
 ---
 
@@ -134,15 +135,7 @@ permalink: /cv/
     <div class="cv-item">
       <div class="cv-dates">{{ job.dates }}</div>
       <div class="cv-content">
-        <h3 class="cv-title">
-      {% if job.url %}
-        <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
-          {{ job.title }}<span class="cv-link-arrow">↗</span>
-        </a>
-      {% else %}
-        {{ job.title }}
-      {% endif %}
-    </h3>
+        {% include cv-title.html title=job.title url=job.url %}
         <p class="cv-institution">{{ job.institution }}</p>
         {% if job.description %}
           <p class="cv-desc">{{ job.description }}</p>
@@ -163,7 +156,7 @@ permalink: /cv/
     <div class="cv-item">
       <div class="cv-dates">{{ event.dates }}</div>
       <div class="cv-content">
-        <h3 class="cv-title">{{ event.title }}</h3>
+        {% include cv-title.html title=event.title %}
         <p class="cv-institution">{{ event.institution }}</p>
       </div>
     </div>
@@ -176,16 +169,7 @@ permalink: /cv/
     <div class="cv-item">
       <div class="cv-dates">{{ project.dates }}</div>
       <div class="cv-content">
-	<h3 class="cv-title">
-      {% if project.url %}
-        <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
-          {{ project.title }}<span class="cv-link-arrow">↗</span>
-        </a>
-      {% else %}
-        {{ project.title }}
-      {% endif %}
-    </h3>
-        <!-- You can use the institution field for the medium/tools -->
+        {% include cv-title.html title=project.title url=project.url %}
         <p class="cv-institution">{{ project.institution }}</p>
         {% if project.description %}
           <p class="cv-desc">{{ project.description }}</p>
@@ -201,15 +185,7 @@ permalink: /cv/
     <div class="cv-item">
       <div class="cv-dates">{{ degree.dates }}</div>
       <div class="cv-content">
-       <h3 class="cv-title">
-      {% if degree.url %}
-        <a href="{{ degree.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
-          {{ degree.title }}<span class="cv-link-arrow">↗</span>
-        </a>
-      {% else %}
-        {{ degree.title }}
-      {% endif %}
-    </h3>
+        {% include cv-title.html title=degree.title url=degree.url %}
         <p class="cv-institution">{{ degree.institution }}</p>
         {% if degree.description %}
           <p class="cv-desc">{{ degree.description }}</p>

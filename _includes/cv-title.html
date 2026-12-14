@@ -1,0 +1,9 @@
+<h3 class="cv-title">
+  {% if include.url %}
+    <a href="{{ include.url }}" target="_blank" rel="noopener noreferrer" class="cv-link">
+      {{ include.title }}<span class="cv-link-arrow">↗</span>
+    </a>
+  {% else %}
+    {{ include.title }}
+  {% endif %}
+</h3>
