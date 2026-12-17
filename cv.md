@@ -2,7 +2,7 @@
 tab_title: "cv · luca göcke"
 layout: single
 title: "luca göcke"
-description: "CV of Luca Göcke (Luca Goecke), physicist and musician: scientific projects, conferences, artistic projects, education and capabilities."
+description: "CV of Luca Göcke (Luca Goecke), physicist and musician: scientific projects, teaching, conferences, artistic projects, education, skills and passions."
 permalink: /cv/
 ---
 
@@ -166,6 +166,18 @@ permalink: /cv/
 </div>
 
 <div class="cv-section">
+  <h2 class="cv-header">teaching experience</h2>
+  {% for role in site.data.cv.teaching %}
+    <div class="cv-item">
+      <div class="cv-dates">{{ role.dates }}</div>
+      <div class="cv-content">
+        {% include cv-title.html title=role.title %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="cv-section">
   <h2 class="cv-header">conferences &amp; schools</h2>
   {% for event in site.data.cv.conferences %}
     <div class="cv-item">
@@ -211,7 +223,7 @@ permalink: /cv/
 </div>
 
 <div class="cv-section">
-  <h2 class="cv-header">capabilities</h2>
+  <h2 class="cv-header">skills &amp; passions</h2>
   {% for skill in site.data.cv.skills %}
     <div class="cv-skill-row">
       <div class="cv-skill-category">{{ skill.category }}</div>

@@ -13,13 +13,13 @@ scientific:
     title: "Doctoral Researcher"
     institution: "Humboldt-Universität zu Berlin · Group of Prof. Arno Rauschenbeutel"
     bullets:
-      - "Designed and planned the laboratory for a new strontium experiment to trap a one-dimensional array of ultracold Sr atoms next to a step-index optical nanofiber."
-      - "Evaluated a novel laser-activated strontium source inside the main chamber with Python simulations, and designed the resulting single-chamber vacuum system for a Sr MOT, which has since been built and installed."
-      - "Set up the initial laser system, frequency-stabilized a laser to strontium spectroscopy in a heat pipe, and maintained the lab's laser systems."
+      - "Planned the laboratory for a new experiment to trap a one-dimensional array of ultracold strontium atoms near a step-index optical nanofiber."
+      - "Simulated a novel laser-activated strontium source in Python to evaluate loading directly into the main chamber. Designed the single-chamber vacuum system for the magneto-optical trap, now built and installed."
+      - "Set up the initial laser system and locked a laser to a strontium transition using heat-pipe spectroscopy."
   - dates: "2023 — 2024"
     title: "Master's Thesis Research"
     institution: "University of Tokyo & RIKEN, Japan · Group of Prof. Yasunobu Nakamura"
-    description: "Automated the full calibration of a 16-qubit superconducting processor with one pipeline including automatic data analysis and peak detection, cutting it from several hours of manually run notebook measurements to about 18 minutes."
+    description: "Automated calibration of a 16-qubit superconducting processor, reducing calibration time from several hours to about 18 minutes. Integrated measurement control, peak detection and data analysis into a single pipeline."
   - dates: "2021 — 2022"
     title: "Research Assistant"
     institution: "Max Planck Institute of Quantum Optics, Garching · Group of Prof. Immanuel Bloch"
@@ -32,6 +32,12 @@ scientific:
     title: "Bachelor's Thesis Research"
     institution: "Department of Mathematics, Technical University of Munich · Prof. Robert König"
     description: "Approximation algorithms for ground-state energies of multi-qutrit systems."
+
+teaching:
+  - dates: "2024 — 2026"
+    title: "Taught a laboratory course on Fourier optics and spatial light modulators, HU Berlin"
+  - dates: "2019 — Present"
+    title: "Private tutoring in mathematics and physics from primary school to undergraduate level"
 
 conferences:
   - dates: "Mar 2025"
@@ -49,9 +55,11 @@ artistic:
     url: "https://aedirecords.bandcamp.com/track/acgtu"
 
 skills:
-  - category: "Programming"
+  - category: "Experimental"
+    items: "Laser frequency stabilization, heat-pipe spectroscopy, vacuum system design"
+  - category: "Computing"
     items: "Python, Rust, Linux, Git, LaTeX"
   - category: "Languages"
     items: "German (native), English (fluent), French (reading), Japanese (A2), Icelandic (A2)"
-  - category: "Interests"
-    items: "Music, contact improvisation, philosophy, psychoanalysis"
+  - category: "Passions"
+    items: "Music, mathematics, contact improvisation, philosophy, psychoanalysis"
