@@ -70,7 +70,9 @@ layout: splash
   <div class="square-grid">
     <a href="/music/" class="square-link">music</a>
     <a href="/cv/" class="square-link">cv</a>
+    {% comment %} hidden until writing.md has content; delete this comment wrapper to re-enable
     <a href="/writing/" class="square-link">writing</a>
+    {% endcomment %}
   </div>
 
   <a href="mailto:luca.goecke@hotmail.de" class="home-email">luca.goecke@hotmail.de</a>
