@@ -100,6 +100,7 @@ permalink: /cv/
     }
     .cv-skill-category {
       margin-bottom: 0.2rem;
+      flex: auto; /* 140px basis would become a 140px height in column layout */
     }
 
   }
