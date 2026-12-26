@@ -146,7 +146,7 @@ permalink: /cv/
 </style>
 
 <div class="cv-section">
-  <h2 class="cv-header">scientific projects<a href="/assets/luca-goecke-cv.pdf" download="luca-goecke-cv.pdf" class="cv-pdf">pdf ↓</a></h2>
+  <h2 class="cv-header">scientific projects<a href="/assets/luca-goecke-cv.pdf" download="luca-goecke-cv.pdf" class="cv-pdf">academic cv ↓</a></h2>
   {% for job in site.data.cv.scientific %}
     <div class="cv-item">
       <div class="cv-dates">{{ job.dates }}</div>
@@ -186,6 +186,19 @@ permalink: /cv/
       <div class="cv-content">
         {% include cv-title.html title=event.title %}
         <p class="cv-institution">{{ event.institution }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="cv-section">
+  <h2 class="cv-header">psychoanalytic study</h2>
+  {% for study in site.data.cv.psychoanalytic %}
+    <div class="cv-item">
+      <div class="cv-dates">{{ study.dates }}</div>
+      <div class="cv-content">
+        {% include cv-title.html title=study.title %}
+        <p class="cv-institution">{{ study.institution }}</p>
       </div>
     </div>
   {% endfor %}
